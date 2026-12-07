@@ -23,8 +23,8 @@ MIGRATION_URL = {
 }
 
 DISCOVERY_URL = {
-    'sandbox': 'https://developer.intuit.com/.well-known/openid_sandbox_configuration/',
-    'production': 'https://developer.intuit.com/.well-known/openid_configuration/',
+    'sandbox': 'https://developer.api.intuit.com/.well-known/openid_sandbox_configuration/',
+    'production': 'https://developer.api.intuit.com/.well-known/openid_configuration/',
 }
 
 # info for user-agent
