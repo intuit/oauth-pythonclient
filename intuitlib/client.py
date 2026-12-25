@@ -111,7 +111,7 @@ class AuthClient(requests.Session):
 
     def setAuthorizeURLs(self, urlObject):
         """Set authorization url using custom values passed in the data dict
-        :param **data: data dict for custom authorizationURLS
+        :param urlObject: data dict for custom authorizationURLS
         :return: self
         """
         if urlObject is not None:
@@ -236,7 +236,7 @@ class AuthClient(requests.Session):
 
         token = access_token or self.access_token
         if token is None:
-            raise ValueError('Acceess token not specified')
+            raise ValueError('Access token not specified')
 
         headers = {
             'Authorization': 'Bearer {0}'.format(token)
