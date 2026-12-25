@@ -35,7 +35,7 @@ def get_discovery_doc(environment, session=None):
     :param environment: App environment, accepted values: 'sandbox','production','prod','e2e'
     :param session: `requests.Session` object if a session is already being used, defaults to None
     :return: Discovery doc response 
-    :raises HTTPError: if response status != 200
+    :raises `intuitlib.exceptions.AuthClientError`: if response status != 200
     """
     if environment.lower() in ['production', 'prod']:
         discovery_url = DISCOVERY_URL['production']
@@ -175,7 +175,7 @@ def get_jwk(kid, jwk_uri):
     :param kid: KID
     :param jwk_uri: JWK URI
 
-    :raises HTTPError: if response status != 200
+    :raises `intuitlib.exceptions.AuthClientError`: if response status != 200
     :return: Algorithm with the key loaded.
     """
 
