@@ -17,7 +17,12 @@
 
 import json
 import jwt
-import random
+try:
+    import secrets
+    _csprng_choice = secrets.choice
+except ImportError:
+    import random
+    _csprng_choice = random.SystemRandom().choice
 import requests
 import six
 import string
@@ -134,7 +139,7 @@ def generate_token(length=30, allowed_chars=''.join([string.ascii_letters, strin
     :return: Token string
     """
 
-    return ''.join(random.choice(allowed_chars) for i in range(length))
+    return ''.join(_csprng_choice(allowed_chars) for i in range(length))
 
 def validate_id_token(id_token, client_id, intuit_issuer, jwk_uri):
     """Validates ID Token returned by Intuit
